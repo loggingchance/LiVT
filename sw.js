@@ -1,4 +1,4 @@
-const CACHE_NAME = 'livt-v1';
+const CACHE_NAME = 'livt-v2';
 const ASSETS = [
   './',
   './index.html',

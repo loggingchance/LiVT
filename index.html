@@ -94,6 +94,9 @@ input:focus,.tinput:focus{border-color:#2a5a3a}
 .save-note{font-size:11px;color:#3a5a3a;margin-bottom:12px}
 .manual-btn{display:inline-block;padding:10px 20px;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;background:0 0;border:1px solid #2a4a3a;border-radius:8px;color:#8faa7e;cursor:pointer;text-decoration:none;letter-spacing:1px;margin-bottom:16px;transition:all 0.2s}
 .manual-btn:hover{color:#d4c9a8;border-color:#8faa7e}
+.manual-top{display:flex;justify-content:center;padding:12px 16px 4px}
+.manual-top .manual-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:10px 20px;color:#d4c9a8;background:#122e18;border-color:#52764e;font-weight:600}
+.manual-top .manual-btn:hover,.manual-top .manual-btn:focus-visible{border-color:#d4c9a8;background:#1a3820;outline-offset:3px}
 .credit{font-size:10px;letter-spacing:2px;color:#3a5a3a;text-transform:uppercase;margin-bottom:4px}
 .credit-sub{font-size:10px;color:#2a4a2a;letter-spacing:1px}
 .step-panel{display:none}
@@ -129,6 +132,10 @@ input:focus,.tinput:focus{border-color:#2a5a3a}
 <text x="340" y="278" text-anchor="middle" font-family="'DM Mono',monospace" font-size="7" font-weight="400" fill="#1a2e1a" letter-spacing="2">A VERMONT FOREST BUSINESS SCHOOL TOOL</text>
 </svg>
 </header>
+
+<div class="manual-top no-print">
+  <a href="https://manual.loginvt.com/" target="_blank" rel="noopener noreferrer" class="manual-btn" aria-label="User Manual (opens in a new tab)">User Manual <span aria-hidden="true">&#8599;</span></a>
+</div>
 
 <nav class="nav no-print" id="nav"></nav>
 
@@ -296,7 +303,7 @@ function render(){
   if(state.step<3)fn+=`<button class="next-btn" onclick="goStep(${state.step+1})">Next &rarr;</button>`;
   fn+=`</div><button class="reset-btn" onclick="resetAll()">Reset All</button>`+
     `<div class="save-note">&check; Data saved to this device</div>`+
-    `<a href="https://manual.loginvt.com" target="_blank" class="manual-btn">&#9702; User Manual</a>`+
+    `<a href="https://manual.loginvt.com/" target="_blank" rel="noopener noreferrer" class="manual-btn" aria-label="User Manual (opens in a new tab)">&#9702; User Manual</a>`+
     `<div class="credit">A Vermont Forest Business School Tool</div><div class="credit-sub">Northeast Forests LLC</div>`;
   footer.innerHTML=fn;
   save();
